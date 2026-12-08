@@ -24,6 +24,30 @@
           "value": "定理 6.5 给出了紧邻 −2 右侧的统一距离谱间隙。本题问紧邻 −2 左侧是否也有统一间隙，或者连通余图的距离特征值能否从下方任意接近 −2。"
         }
       },
+      "review": {
+        "boundary_cases": "Both interval endpoints are excluded. Singleton connected graphs are included, and the gap is quantified independently of the number of vertices. Width zero is disallowed.",
+        "correspondence": {
+          "conclusion": "There is one width epsilon such that no qualifying eigenvalue lies strictly between -2-epsilon and -2.",
+          "correspondence": "The exact frozen Lean target places the positive existential width outside the universal graph and eigenvalue quantifiers, uses native graph distance and eigenvalues, and forbids precisely the conjunction of open interval inequalities. Both portal language versions express these conditions.",
+          "definitions": "A cograph is a finite simple graph with no induced P4 (Section 1). The distance matrix is the real matrix of ordinary shortest-path lengths (Section 6). Native graph embeddings preserve and reflect adjacency. HasEigenvalue characterizes a nonzero eigenvector.",
+          "hypotheses": "Epsilon is a positive real. The graph is finite, simple, connected and P4-free, and lam is a real distance eigenvalue of that graph.",
+          "reviewer": "site-review-RaxcKJEUyU3ztgvitW-Vodzy8fYQVd8-ZticowEY9KU",
+          "scope": "The full part 14.2(i) is represented. Section 6.1 gives the right gap and one numerical left example. Section 15 restates the finer location below -2 as open. Part 14.2(ii) asks about multiplicity equality separately.",
+          "source_statement": "Open Problem 14.2(i), printed page 22 of arXiv:2611.06981v1, asks whether there is epsilon > 0 such that (-2-epsilon,-2) contains no distance eigenvalue of any connected cograph."
+        },
+        "dependencies": "The frozen target has only Mathlib imports and no assumed spectral theorems. Recompiled the fixed upstream declaration and the exact-target disproof using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The axiom closure is propext, Classical.choice and Quot.sound.",
+        "domains": "All finite connected simple undirected P4-free graphs up to representation on finite vertex types, all real eigenvalues, and all potential positive real widths.",
+        "evidence": {
+          "audit_sha256": "6334b852038ad20f70a2bacbd34bfe9438eadceee14feed1d9346a827e20a5d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "887c892ad9fcfef733269cbf58eb18b6bd56169d2240d9d30b5c5ca7cb661012"
+        },
+        "nonvacuity": "Connected cographs exist at arbitrarily large orders. The explicit joined matching family gives a nonzero distance eigenvector strictly inside each proposed left interval, as established by the pinned theorem.",
+        "preparer": "site-publication-eaf68bba1fdaec6473de1e20f3ffeef6981d4d27",
+        "reviewer": "site-review-RaxcKJEUyU3ztgvitW-Vodzy8fYQVd8-ZticowEY9KU",
+        "source_sha256": "e5bc83290a65483a57173d815384459568fc1ed3ff4fda28500b07440bb5543a",
+        "target_digest": "64436a37305e2b05d46370d2752df1b1e185d0525da7d375f12e0febbe39ea07"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "eaf68bba1fdaec6473de1e20f3ffeef6981d4d27",
         "sha256": "e5bc83290a65483a57173d815384459568fc1ed3ff4fda28500b07440bb5543a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "64436a37305e2b05d46370d2752df1b1e185d0525da7d375f12e0febbe39ea07"
     }
   }
