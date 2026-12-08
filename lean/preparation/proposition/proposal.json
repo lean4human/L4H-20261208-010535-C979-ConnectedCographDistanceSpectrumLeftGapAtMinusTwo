@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a real number $\\varepsilon>0$",
+      "id": "uniform-width",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same $\\varepsilon$ must work for every such graph.",
+      "id": "finite-connected-cographs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cograph is a finite simple undirected graph with no induced path on four vertices.",
+      "id": "induced-path",
+      "lean_fragment": "IsEmpty (SimpleGraph.pathGraph 4 ↪g G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A distance eigenvalue is a real number $\\lambda$ for which $D(G)x=\\lambda x$ for a nonzero real vector $x$ indexed by the vertices.",
+      "id": "distance-eigenvalue",
+      "lean_fragment": "Module.End.HasEigenvalue (Matrix.mulVecLin (fun x y : V => (G.dist x y : ℝ))) lam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the open interval $(-2-\\varepsilon,-2)$ contains no distance eigenvalue of any finite connected cograph",
+      "id": "strict-interval",
+      "lean_fragment": "¬ (-2 - ε < lam ∧ lam < -2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eaf68bba1fdaec6473de1e20f3ffeef6981d4d27",
+  "reading": {
+    "en": {
+      "contribution": "Determines whether a positive graph-independent left interval adjacent to -2 is free of distance eigenvalues. The pinned trureturing theorem supplies a counterexample for every positive width.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed Open Problem 14.2(i) in arXiv:2611.06981v1, printed page 22. Lou and Lin established the right gap cited as Theorem 6.5. Trureturing contributors proved the full negation in PR #32318, merged 2026-11-20.",
+      "motivation": "The known common gap (-2,-1) from Theorem 6.5 motivates asking whether distance eigenvalues of connected cographs can accumulate at -2 from below.",
+      "statement": "Does there exist a real number $\\varepsilon>0$ such that the open interval $(-2-\\varepsilon,-2)$ contains no distance eigenvalue of any finite connected cograph? The same $\\varepsilon$ must work for every such graph.",
+      "title": "Manna–Mandal–Tura Open Problem 14.2(i) on a uniform left distance-spectral gap at −2 for connected cographs"
+    },
+    "zh": {
+      "contribution": "确定紧邻 −2 左侧的统一正宽度无谱区间是否存在。固定上游形式化结论对每个正宽度构造反例。",
+      "credit": "原问题由 Pallabi Manna、Santanu Mandal 和 Fernando C. Tura 在 arXiv:2611.06981v1 第 22 页 14.2(i) 提出。右侧间隙为 Lou 与 Lin 的结果。完整形式化否证归功于 trureturing 贡献者，见 2026 年 11 月 20 日合入的 PR #32318。",
+      "motivation": "定理 6.5 给出连通余图距离谱在 −2 右侧的统一间隙。本题询问距离特征值能否从左侧任意接近 −2。",
+      "statement": "是否存在实数 $\\varepsilon>0$，使开区间 $(-2-\\varepsilon,-2)$ 不含任何有限连通余图的距离特征值？同一个 $\\varepsilon$ 必须适用于所有这样的图。",
+      "title": "Manna–Mandal–Tura 开放问题 14.2(i)：连通余图在 −2 左侧的统一距离谱间隙"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-010535-C979-ConnectedCographDistanceSpectrumLeftGapAtMinusTwo",
+  "review_scope": {
+    "boundary_cases": "Both interval endpoints are excluded. Singleton connected graphs are included, and the gap is quantified independently of the number of vertices. Width zero is disallowed.",
+    "correspondence": {
+      "conclusion": "There is one width epsilon such that no qualifying eigenvalue lies strictly between -2-epsilon and -2.",
+      "correspondence": "The exact frozen Lean target places the positive existential width outside the universal graph and eigenvalue quantifiers, uses native graph distance and eigenvalues, and forbids precisely the conjunction of open interval inequalities. Both portal language versions express these conditions.",
+      "definitions": "A cograph is a finite simple graph with no induced P4 (Section 1). The distance matrix is the real matrix of ordinary shortest-path lengths (Section 6). Native graph embeddings preserve and reflect adjacency. HasEigenvalue characterizes a nonzero eigenvector.",
+      "hypotheses": "Epsilon is a positive real. The graph is finite, simple, connected and P4-free, and lam is a real distance eigenvalue of that graph.",
+      "reviewer": "site-review-RaxcKJEUyU3ztgvitW-Vodzy8fYQVd8-ZticowEY9KU",
+      "scope": "The full part 14.2(i) is represented. Section 6.1 gives the right gap and one numerical left example. Section 15 restates the finer location below -2 as open. Part 14.2(ii) asks about multiplicity equality separately.",
+      "source_statement": "Open Problem 14.2(i), printed page 22 of arXiv:2611.06981v1, asks whether there is epsilon > 0 such that (-2-epsilon,-2) contains no distance eigenvalue of any connected cograph."
+    },
+    "dependencies": "The frozen target has only Mathlib imports and no assumed spectral theorems. Recompiled the fixed upstream declaration and the exact-target disproof using Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The axiom closure is propext, Classical.choice and Quot.sound.",
+    "domains": "All finite connected simple undirected P4-free graphs up to representation on finite vertex types, all real eigenvalues, and all potential positive real widths.",
+    "nonvacuity": "Connected cographs exist at arbitrarily large orders. The explicit joined matching family gives a nonzero distance eigenvector strictly inside each proposed left interval, as established by the pinned theorem.",
+    "preparer": "site-publication-eaf68bba1fdaec6473de1e20f3ffeef6981d4d27",
+    "reviewer": "site-review-RaxcKJEUyU3ztgvitW-Vodzy8fYQVd8-ZticowEY9KU",
+    "source_sha256": "e5bc83290a65483a57173d815384459568fc1ed3ff4fda28500b07440bb5543a",
+    "target_digest": "64436a37305e2b05d46370d2752df1b1e185d0525da7d375f12e0febbe39ea07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "arXiv:2611.06981v1, Open Problem 14.2(i), printed p. 22. See also §6.1 (printed pp. 14–15) and §15 (printed p. 23).",
+    "path": "README.md",
+    "prior_credit": "Manna, Mandal and Tura pose the question in Open Problem 14.2(i). Their §6.1 cites Lou and Lin for the gap (−2, −1) and gives one numerical example below −2. The Trureturing result documented in PR #32318 proves that distance eigenvalues approach −2 from below and refutes the full uniform-gap assertion in part (i).",
+    "revision": "eaf68bba1fdaec6473de1e20f3ffeef6981d4d27",
+    "sha256": "e5bc83290a65483a57173d815384459568fc1ed3ff4fda28500b07440bb5543a"
+  },
+  "source_digest": "e5bc83290a65483a57173d815384459568fc1ed3ff4fda28500b07440bb5543a",
+  "sources": {
+    "README.md": {
+      "sha256": "e5bc83290a65483a57173d815384459568fc1ed3ff4fda28500b07440bb5543a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Data.Real.Basic\nimport Mathlib.LinearAlgebra.Eigenspace.Basic\nimport Mathlib.LinearAlgebra.Matrix.ToLinearEquiv\n\n/-- A uniform open interval below `-2` free of distance eigenvalues of connected cographs. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected →\n      IsEmpty (SimpleGraph.pathGraph 4 ↪g G) →\n      ∀ lam : ℝ,\n        Module.End.HasEigenvalue (Matrix.mulVecLin (fun x y : V => (G.dist x y : ℝ))) lam →\n        ¬ (-2 - ε < lam ∧ lam < -2)\n",
+    "state": "preparing",
+    "target_digest": "64436a37305e2b05d46370d2752df1b1e185d0525da7d375f12e0febbe39ea07"
+  },
+  "target_id": "proposition"
+}

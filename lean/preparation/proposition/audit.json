@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width zero is excluded and arbitrarily small positive widths are included.",
+      "clause": "uniform-width",
+      "conclusion": "The affirmative question asserts existence of a single width valid for the entire class.",
+      "definitions": "The parameter epsilon measures the width of the interval immediately below minus two.",
+      "dependencies": "Only the real ordered field and finite graph and matrix definitions in the frozen target are required.",
+      "hypotheses": "Strict positivity of epsilon makes the proposed open interval nonempty.",
+      "nonvacuity": "The graph class is nonempty, for example the connected two-vertex complete graph.",
+      "quantifiers": "The existential quantifier over one strictly positive real width precedes every graph and eigenvalue quantifier.",
+      "scope_and_credit": "This clause is part of the authors' question on printed page 22, Open Problem 14.2(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The connected singleton is allowed and has the sole distance eigenvalue zero. Finite graphs can be represented on small finite types.",
+      "clause": "finite-connected-cographs",
+      "conclusion": "The spectral exclusion must hold for all graphs satisfying connectedness and induced P4 exclusion.",
+      "definitions": "Fintype provides a finite vertex set, SimpleGraph enforces symmetry and looplessness, and Connected enforces nonempty connected graphs.",
+      "dependencies": "Mathlib native finite simple graphs and Connected encode the graph domain directly.",
+      "hypotheses": "The graph is assumed connected, with no bound on its order or on its cotree structure.",
+      "nonvacuity": "Singleton and two-vertex complete graphs meet the hypotheses, as does the joined matching family for every positive size.",
+      "quantifiers": "Every finite vertex type and every simple graph on it are quantified after epsilon.",
+      "scope_and_credit": "The domain is exactly the finite connected cographs of the survey, as defined in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs on fewer than four vertices automatically satisfy the embedding exclusion.",
+      "clause": "induced-path",
+      "conclusion": "The condition selects exactly the cographs to which the distance eigenvalue exclusion is applied.",
+      "definitions": "The relation embedding is injective and preserves and reflects adjacency, so it is precisely an induced four-vertex path embedding.",
+      "dependencies": "Mathlib SimpleGraph.pathGraph 4 and graph embedding are the native definitions used.",
+      "hypotheses": "The IsEmpty instance says no such graph embedding exists, together with finite simple connectivity.",
+      "nonvacuity": "The joined singleton and matching is P4-free since an induced P4 cannot contain the universal vertex and the remaining graph has degree at most one.",
+      "quantifiers": "The no-induced-P4 condition is imposed on each graph quantified after the width.",
+      "scope_and_credit": "Section 1 of the survey, printed page 2, defines cographs by induced P4 exclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graph distance is zero on the diagonal, one along edges and two between distinct nonadjacent vertices in a connected cograph.",
+      "clause": "distance-eigenvalue",
+      "conclusion": "Every real distance eigenvalue of such a graph must obey the proposed exclusion.",
+      "definitions": "Matrix.mulVecLin is the real linear endomorphism on vertex-indexed vectors given by multiplication by the matrix of native graph distances. HasEigenvalue is equivalent to a nonzero eigenvector.",
+      "dependencies": "The target uses Mathlib native SimpleGraph.dist, Matrix.mulVecLin and Module.End.HasEigenvalue, with no additional spectral hypothesis.",
+      "hypotheses": "Connectivity ensures all shortest-path distances are finite. Casting graph distance to the reals supplies the entries of the ordinary distance matrix.",
+      "nonvacuity": "For a nonempty connected graph the distance matrix is real symmetric and the definition has the usual real spectrum. The quotient root in the joined matching family lifts to a nonzero real eigenvector.",
+      "quantifiers": "For each qualifying graph, all real lam are quantified and the eigenvalue predicate is the antecedent.",
+      "scope_and_credit": "Section 6, printed page 14, concerns the ordinary distance matrix. The source question is about its eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither endpoint belongs to the open interval. The eigenvalue minus two is allowed.",
+      "clause": "strict-interval",
+      "conclusion": "Negating the conjunction is exactly the affirmative assertion that the interval contains no distance eigenvalue.",
+      "definitions": "The conjunction defines membership in the real open interval with endpoints minus two minus epsilon and minus two.",
+      "dependencies": "The frozen target has real order comparisons. The referenced disproof uses a strict determinant sign change and an injective lift checked in Lean.",
+      "hypotheses": "The exclusion is conditional on graph connectivity, induced P4 exclusion and being a distance eigenvalue.",
+      "nonvacuity": "For every positive width the upstream family supplies a genuine eigenvalue strictly between the two endpoints, with the graph size chosen according to that width.",
+      "quantifiers": "For every real eigenvalue the conjunction of the two strict inequalities is forbidden under the same chosen epsilon.",
+      "scope_and_credit": "Part (i) concerns the left interval only. Theorem 6.5 on the right interval and part (ii) on multiplicity are separate questions. The later trureturing disproof is credited in PR 32318.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "887c892ad9fcfef733269cbf58eb18b6bd56169d2240d9d30b5c5ca7cb661012",
+  "repository": "lean4human/L4H-20261208-010535-C979-ConnectedCographDistanceSpectrumLeftGapAtMinusTwo",
+  "reviewer_operation": "site-review-RaxcKJEUyU3ztgvitW-Vodzy8fYQVd8-ZticowEY9KU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independently read the pinned paper PDF, Section 1, Section 6 and 6.1, the complete text of 14.2(i) on printed page 22, and the conclusion on p. 23. The frozen manuscript and the two portal language versions preserve every mathematical condition of this independent subquestion, including the same positive width for each cograph, native shortest-path distance eigenvalues over the reals, and both strict inequalities. The theorem giving the right gap and the numerical left example do not settle the full original question. Part (ii) concerns a different proposition on multiplicity and is separately registered. The fixed upstream claim is definitionally equal to the frozen target and its result is a complete disproof, independently compiled. Within the paginated public and administrative catalogs and the related records inspected there is no other registration of this proposition. The paper remains the source of the open question, with the subsequent formal disproof credited separately.",
+  "source_digest": "e5bc83290a65483a57173d815384459568fc1ed3ff4fda28500b07440bb5543a",
+  "target_id": "proposition"
+}
