@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-010535-C979-ConnectedCographDistanceSpectrumLeftGapAtMinusTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real number $\\varepsilon>0$ such that the open interval $(-2-\\varepsilon,-2)$ contains no distance eigenvalue of any finite connected cograph? The same $\\varepsilon$ must work for every such graph.",
+          "title": "Manna–Mandal–Tura Open Problem 14.2(i) on a uniform left distance-spectral gap at −2 for connected cographs",
+          "value": "Theorem 6.5 gives the common distance-spectral gap immediately to the right of −2. The question determines whether a common gap also exists immediately to its left, or whether distance eigenvalues of connected cographs can approach −2 from below."
+        },
+        "zh": {
+          "statement": "是否存在实数 $\\varepsilon>0$，使开区间 $(-2-\\varepsilon,-2)$ 不含任何有限连通余图的距离特征值？同一个 $\\varepsilon$ 必须适用于所有这样的图。",
+          "title": "Manna–Mandal–Tura 开放问题 14.2(i)：连通余图在 −2 左侧的统一距离谱间隙",
+          "value": "定理 6.5 给出了紧邻 −2 右侧的统一距离谱间隙。本题问紧邻 −2 左侧是否也有统一间隙，或者连通余图的距离特征值能否从下方任意接近 −2。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "arXiv:2611.06981v1, Open Problem 14.2(i), printed p. 22. See also §6.1 (printed pp. 14–15) and §15 (printed p. 23).",
+        "path": "README.md",
+        "prior_credit": "Manna, Mandal and Tura pose the question in Open Problem 14.2(i). Their §6.1 cites Lou and Lin for the gap (−2, −1) and gives one numerical example below −2. The Trureturing result documented in PR #32318 proves that distance eigenvalues approach −2 from below and refutes the full uniform-gap assertion in part (i).",
+        "revision": "eaf68bba1fdaec6473de1e20f3ffeef6981d4d27",
+        "sha256": "e5bc83290a65483a57173d815384459568fc1ed3ff4fda28500b07440bb5543a"
+      },
+      "state": "preparing",
+      "target_digest": "64436a37305e2b05d46370d2752df1b1e185d0525da7d375f12e0febbe39ea07"
+    }
+  }
 }
